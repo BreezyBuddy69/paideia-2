@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAIDEIA — Bildung ist ein Menschenrecht</title>
+<meta name="description" content="Dein KI-Bildungsavatar. Kostenlos, in deiner Sprache, mit Stimme. Weil Bildung ein Menschenrecht ist — kein Privileg.">
+<meta name="theme-color" content="#0071e3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PAIDEIA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PAIDEIA">
+<meta property="og:title" content="PAIDEIA — Bildung ist ein Menschenrecht">
+<meta property="og:description" content="Dein KI-Bildungsavatar Amara. Kostenlos, in deiner Sprache, mit Stimme. Weil Bildung ein Menschenrecht ist — kein Privileg.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PAIDEIA — Bildung ist ein Menschenrecht">
+<meta name="twitter:description" content="Dein KI-Avatar Amara. Hört zu, spricht deine Sprache, lernt mit dir. Kostenlos.">
+<meta name="twitter:image" content="og.png">
+<style>
+/* ═══ Design-System (DESIGN.md: Apple-Grade, eine Akzentfarbe) ═══ */
+:root{
+  --accent:#0071e3; --accent-dark:#2997ff;
+  --ink:#1d1d1f; --ink-80:#333; --ink-48:#7a7a7a;
+  --canvas:#fff; --parchment:#f5f5f7; --pearl:#fafafc;
+  --tile:#0a0e18; --tile-2:#101526;
+  --hairline:#e0e0e0;
+  --spring:cubic-bezier(0.34,1.4,0.4,1);
+  --font:"SF Pro Display","SF Pro Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--canvas);
+  font-size:17px;line-height:1.47;letter-spacing:-.374px;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+::selection{background:rgba(0,113,227,.18)}
+
+/* ─── Nav: Liquid Glass ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:52px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(22px,4vw);
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,.06)}
+.nav-logo{font-weight:700;font-size:16px;letter-spacing:2.5px;color:var(--ink)}
+.nav-logo em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:var(--ink-80);font-size:14px;letter-spacing:0;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+@media(max-width:720px){.nav-links a:not(.pill-sm){display:none}}
+
+/* ─── Pills ─── */
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;
+  border:none;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:500;
+  font-family:var(--font);letter-spacing:-.2px;cursor:pointer;
+  transition:transform .35s var(--spring),box-shadow .35s,background .2s}
+.pill:hover{transform:scale(1.04);box-shadow:0 8px 28px rgba(0,113,227,.35);background:#0077ed}
+.pill:active{transform:scale(.98)}
+.pill.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pill.ghost:hover{background:rgba(0,113,227,.06)}
+.pill-sm{background:var(--accent);color:#fff!important;border-radius:999px;
+  padding:6px 15px;font-size:13px!important;transition:transform .3s var(--spring);
+  border:none;cursor:pointer;font-family:var(--font)}
+.pill-sm:hover{transform:scale(1.05)}
+.pill-sm.ghost-sm{background:transparent;color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)}
+.pill-sm.ghost-sm:hover{background:rgba(0,113,227,.06)}
+.install-btn{display:none}
+.install-btn.show{display:inline-flex}
+.ios-hint{position:fixed;top:60px;right:max(22px,4vw);z-index:60;background:var(--ink);color:#fff;
+  border-radius:14px;padding:12px 16px;font-size:13px;line-height:1.4;max-width:260px;
+  box-shadow:0 12px 32px rgba(0,0,0,.22);display:none;letter-spacing:0}
+.ios-hint.show{display:block;animation:vo-in .3s var(--spring)}
+
+/* ─── Hero ─── */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:110px 22px 60px;
+  background:linear-gradient(180deg,var(--pearl) 0%,var(--canvas) 78%)}
+.hero-eyebrow{font-size:14px;font-weight:600;letter-spacing:3px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:600;line-height:1.07;
+  letter-spacing:-.02em;max-width:15ch;min-height:2.2em;display:flex;
+  align-items:center;justify-content:center}
+.hero h1 .rot{display:inline-block;transition:opacity .45s,transform .45s var(--spring)}
+.hero h1 .rot.out{opacity:0;transform:translateY(14px)}
+.hero-lang{margin-top:14px;font-size:14px;color:var(--ink-48);letter-spacing:.5px;
+  min-height:1.4em;transition:opacity .45s}
+.hero-lang.out{opacity:0}
+.hero p.lead{margin-top:26px;font-size:clamp(19px,2.6vw,24px);font-weight:300;
+  line-height:1.5;letter-spacing:0;color:var(--ink-80);max-width:34ch}
+.hero-ctas{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero-note{margin-top:18px;font-size:13px;color:var(--ink-48);letter-spacing:0}
+.hero-word{width:100%;max-width:1080px;height:min(30vw,220px);margin:10px 0}
+.hero-word canvas{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.hero-word{display:none}}
+
+/* ─── Sections ─── */
+section{padding:110px max(22px,5vw)}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(30px,4.5vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.02em;max-width:22ch}
+.section-lead{margin-top:18px;font-size:clamp(17px,2vw,21px);font-weight:300;
+  letter-spacing:0;line-height:1.55;color:var(--ink-80);max-width:58ch}
+
+/* ─── Idee-Cards ─── */
+.cards{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--pearl);border-radius:24px;padding:36px 30px;
+  transition:transform .45s var(--spring),box-shadow .45s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,.08)}
+.card .glyph{font-size:30px;margin-bottom:18px}
+.card h3{font-size:21px;font-weight:600;letter-spacing:-.2px;margin-bottom:10px;line-height:1.19}
+.card p{font-size:15px;letter-spacing:0;line-height:1.55;color:var(--ink-80)}
+
+/* ─── Dark Tile: Amara ─── */
+.tile{background:var(--tile);color:#fff;border-radius:0}
+.tile .eyebrow{color:var(--accent-dark)}
+.tile h2{color:#fff}
+.tile .section-lead{color:#ccc}
+.amara-grid{margin-top:60px;display:grid;grid-template-columns:minmax(260px,420px) 1fr;
+  gap:64px;align-items:center}
+@media(max-width:860px){.amara-grid{grid-template-columns:1fr;gap:44px;justify-items:center}}
+.amara-feats{display:flex;flex-direction:column;gap:28px}
+.feat{display:flex;gap:18px}
+.feat .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent-dark);
+  margin-top:8px;box-shadow:0 0 12px rgba(41,151,255,.8)}
+.feat h4{font-size:17px;font-weight:600;letter-spacing:-.2px;margin-bottom:5px}
+.feat p{font-size:15px;letter-spacing:0;line-height:1.55;color:#b8bcc6}
+
+/* ─── Amara-Orb (Sable2-Hologramm Design 1: WebGL-Shader-Bubble, Siri-artig) ─── */
+.holo-wrapper{position:relative;width:min(300px,64vw);aspect-ratio:1;border-radius:50%;
+  overflow:hidden;background:radial-gradient(circle,rgba(20,10,40,.5) 0%,rgba(6,8,20,.7) 100%)}
+.holo-wrapper canvas{width:100%;height:100%;display:block}
+
+/* ─── Netzwerk ─── */
+.net-canvas{margin-top:54px;width:100%;height:340px;border-radius:24px;
+  background:var(--tile-2);display:block}
+.net-legend{margin-top:16px;font-size:13px;color:var(--ink-48);letter-spacing:0;text-align:center}
+
+/* ─── Quote / Lehrer ─── */
+.quote{background:var(--parchment);text-align:center}
+.quote blockquote{font-size:clamp(22px,3.4vw,34px);font-weight:500;line-height:1.35;
+  letter-spacing:-.01em;max-width:26ch;margin:0 auto}
+.quote blockquote em{font-style:normal;color:var(--accent)}
+.quote figcaption{margin-top:22px;font-size:14px;color:var(--ink-48);letter-spacing:0}
+
+/* ─── Pricing ─── */
+.plans{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:20px;max-width:820px;margin-left:auto;margin-right:auto}
+.plan{border:1px solid var(--hairline);border-radius:28px;padding:40px 34px;
+  display:flex;flex-direction:column;background:var(--canvas);
+  transition:transform .45s var(--spring),box-shadow .45s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.09)}
+.plan.hi{border:2px solid var(--accent);position:relative}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#fff;font-size:12px;font-weight:600;letter-spacing:1px;
+  padding:5px 16px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:24px;font-weight:600;letter-spacing:-.3px}
+.plan .price{margin-top:10px;font-size:40px;font-weight:600;letter-spacing:-.02em}
+.plan .price span{font-size:15px;font-weight:400;color:var(--ink-48);letter-spacing:0}
+.plan .tagline{margin-top:6px;font-size:14px;color:var(--ink-48);letter-spacing:0}
+.plan ul{margin:26px 0 32px;list-style:none;display:flex;flex-direction:column;gap:12px;flex:1}
+.plan li{display:flex;gap:11px;font-size:15px;letter-spacing:0;line-height:1.45;color:var(--ink-80)}
+.plan li::before{content:"✓";flex:none;color:var(--accent);font-weight:700}
+.plan .pill{justify-content:center}
+.solidar{margin-top:34px;text-align:center;font-size:15px;letter-spacing:0;color:var(--ink-80);
+  max-width:52ch;margin-left:auto;margin-right:auto}
+.solidar strong{color:var(--accent)}
+
+/* ─── Footer ─── */
+footer{border-top:1px solid var(--hairline);padding:44px max(22px,5vw);
+  display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+  font-size:13px;color:var(--ink-48);letter-spacing:0}
+
+/* ─── Voice-Overlay (Sprachmodus) ─── */
+.voice-overlay{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:22px;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.voice-overlay.open{display:flex;animation:vo-in .4s var(--spring)}
+@keyframes vo-in{from{opacity:0}to{opacity:1}}
+.vo-close{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;
+  font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vo-lang{position:absolute;top:22px;left:22px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;
+  padding:8px 16px;font-size:13px;font-family:var(--font);cursor:pointer;
+  appearance:none;-webkit-appearance:none}
+.vo-lang option{color:#111}
+.vo-status{color:rgba(255,255,255,.78);font-size:15px;font-weight:500;letter-spacing:0;
+  text-align:center;max-width:80vw}
+.vo-hint{color:rgba(255,255,255,.42);font-size:12.5px;letter-spacing:0;text-align:center}
+.vo-transcript{color:rgba(255,255,255,.92);font-size:16px;letter-spacing:0;line-height:1.55;
+  max-width:min(560px,86vw);text-align:center;max-height:26vh;overflow-y:auto;
+  mask-image:linear-gradient(to bottom,transparent 0,black 24px)}
+.vo-fallback{display:none;gap:10px;width:min(480px,86vw)}
+.vo-fallback.show{display:flex}
+.vo-fallback input{flex:1;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);color:#fff;padding:12px 20px;font-size:15px;
+  font-family:var(--font);outline:none}
+.vo-fallback input::placeholder{color:rgba(255,255,255,.4)}
+.vo-doc{display:none;align-items:center;gap:9px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.35);color:#fff!important;border-radius:999px;
+  padding:11px 22px;font-size:14px;font-weight:500;letter-spacing:0;cursor:pointer;
+  transition:transform .3s var(--spring),background .2s}
+.vo-doc.show{display:inline-flex;animation:vo-in .4s var(--spring)}
+.vo-doc:hover{transform:scale(1.04);background:rgba(255,255,255,.22)}
+
+/* ─── Auth-Overlay (Anmelden / Registrieren / Passwort zurücksetzen) ─── */
+.auth-overlay{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;
+  padding:22px;background:rgba(0,0,0,.4);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.auth-overlay.open{display:flex;animation:vo-in .35s var(--spring)}
+.auth-box{position:relative;background:#fff;border-radius:24px;padding:36px 32px 32px;
+  width:100%;max-width:380px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.auth-box h3{font-size:22px;font-weight:600;letter-spacing:-.3px;margin-bottom:22px;text-align:center}
+.auth-tabs{display:flex;gap:6px;margin-bottom:22px;background:var(--parchment);border-radius:999px;padding:4px}
+.auth-tab{flex:1;border:none;background:transparent;border-radius:999px;padding:9px 8px;font-size:13px;
+  font-family:var(--font);font-weight:500;color:var(--ink-48);cursor:pointer;transition:background .2s,color .2s}
+.auth-tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.auth-form{display:flex;flex-direction:column;gap:12px}
+.auth-form input{width:100%;border-radius:999px;border:1px solid rgba(0,0,0,.08);background:var(--pearl);
+  padding:12px 20px;font-size:15px;font-family:var(--font);outline:none;letter-spacing:0;
+  transition:border-color .2s}
+.auth-form input:focus{border-color:var(--accent)}
+.auth-msg{font-size:13px;color:var(--accent);text-align:center;min-height:1.2em;letter-spacing:0;line-height:1.4}
+.auth-msg.err{color:#e0383f}
+.auth-form button.pill{width:100%;justify-content:center;margin-top:4px}
+.auth-loggedin{text-align:center}
+.auth-loggedin p{font-size:15px;color:var(--ink-80);margin-bottom:18px}
+.auth-loggedin .pill{width:100%;justify-content:center}
+.auth-switch-note{text-align:center;font-size:12.5px;color:var(--ink-48);margin-top:16px;letter-spacing:0}
+.auth-switch-note a{cursor:pointer}
+
+/* ─── Reveal on scroll ─── */
+.reveal{opacity:0;transform:translateY(26px);
+  transition:opacity .7s ease,transform .7s var(--spring)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ─── Community-Wall: öffentliche Bewertungen & Kommentare ─── */
+.community-head{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;margin-top:18px}
+.community-score{display:flex;align-items:baseline;gap:10px}
+.community-score .num{font-size:44px;font-weight:600;letter-spacing:-.02em}
+.community-stars{color:var(--accent);font-size:17px;letter-spacing:2px}
+.community-count{font-size:13px;color:var(--ink-48);letter-spacing:0}
+
+.review-composer{margin-top:44px;background:var(--pearl);border-radius:24px;padding:26px 28px;
+  display:flex;flex-direction:column;gap:14px}
+.review-locked{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.review-locked p{font-size:14px;color:var(--ink-80);letter-spacing:0;flex:1;min-width:200px}
+.star-picker{display:flex;gap:6px}
+.star-picker button{background:none;border:none;font-size:26px;line-height:1;cursor:pointer;
+  color:var(--hairline);padding:0;transition:transform .15s var(--spring),color .15s}
+.star-picker button.on{color:var(--accent)}
+.star-picker button:hover{transform:scale(1.15)}
+.cat-picker{display:flex;gap:8px;flex-wrap:wrap}
+.cat-chip{border:1px solid var(--hairline);background:#fff;border-radius:999px;padding:7px 15px;
+  font-size:13px;font-family:var(--font);letter-spacing:0;cursor:pointer;color:var(--ink-80);
+  transition:all .15s}
+.cat-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.review-composer textarea{width:100%;border-radius:16px;border:1px solid rgba(0,0,0,.08);
+  background:#fff;padding:14px 16px;font-size:15px;font-family:var(--font);letter-spacing:0;
+  resize:vertical;min-height:76px;outline:none;transition:border-color .2s}
+.review-composer textarea:focus{border-color:var(--accent)}
+.review-composer-foot{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.review-note{font-size:12.5px;color:var(--ink-48);letter-spacing:0;margin-right:auto}
+
+.review-list{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+.review-card{border:1px solid var(--hairline);border-radius:20px;padding:22px 24px;
+  display:flex;flex-direction:column;gap:8px;background:#fff}
+.review-card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review-avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex-shrink:0}
+.review-name{font-weight:600;font-size:14.5px;letter-spacing:-.1px}
+.review-stars{color:var(--accent);font-size:13px;letter-spacing:1.5px}
+.review-cat{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  padding:3px 10px;border-radius:999px;background:var(--parchment);color:var(--ink-48)}
+.review-time{font-size:12px;color:var(--ink-48);letter-spacing:0;margin-left:auto}
+.review-text{font-size:14.5px;line-height:1.55;letter-spacing:0;color:var(--ink-80)}
+.review-like{align-self:flex-start;display:flex;align-items:center;gap:6px;border:none;
+  background:none;cursor:pointer;font-size:13px;color:var(--ink-48);letter-spacing:0;
+  padding:4px 2px;transition:color .15s,transform .15s var(--spring)}
+.review-like:hover{color:var(--accent)}
+.review-like.liked{color:var(--accent)}
+.review-like:active{transform:scale(.92)}
+.review-empty,.review-loading,.review-error{text-align:center;font-size:14px;color:var(--ink-48);
+  letter-spacing:0;padding:32px 0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">PAI<em>DEIA</em></div>
+  <div class="nav-links">
+    <a href="#idee">Die Idee</a>
+    <a href="#amara">Amara</a>
+    <a href="#netzwerk">Netzwerk</a>
+    <a href="#community">Stimmen</a>
+    <a href="#preise">Preise</a>
+    <button class="pill-sm install-btn" id="installBtn" onclick="handleInstallClick()" aria-label="Als App installieren">⬇ App</button>
+    <a href="#" class="pill-sm ghost-sm" id="accountBtn" onclick="openAuth();return false">Anmelden</a>
+    <a href="#" class="pill-sm" onclick="openVoice();return false">Mit Amara sprechen</a>
+  </div>
+</nav>
+
+<div class="ios-hint" id="iosHint"></div>
+
+<!-- ═══ Hero ═══ -->
+<header class="hero">
+  <div class="hero-word"><canvas id="heroWord" aria-hidden="true"></canvas></div>
+  <div class="hero-eyebrow">Für die 250 Millionen, die keine Schule haben</div>
+  <h1><span class="rot" id="rotHead">Bildung ist ein Menschenrecht.</span></h1>
+  <div class="hero-lang" id="rotLang">Deutsch</div>
+  <p class="lead">Dein KI-Avatar. Hört zu, spricht deine Sprache, lernt mit dir. Kostenlos.</p>
+  <div class="hero-ctas">
+    <button class="pill" onclick="openVoice()">🎙 Jetzt mit Amara sprechen</button>
+    <a class="pill ghost" href="#idee">Die Idee dahinter</a>
+  </div>
+  <div class="hero-note">Direkt im Browser, ganz ohne Konto.</div>
+</header>
+
+<!-- ═══ Die Idee ═══ -->
+<section id="idee">
+  <div class="wrap">
+    <div class="eyebrow reveal">Ethische Intelligenz</div>
+    <h2 class="reveal">KI nicht als Produkt.<br>Als Versprechen.</h2>
+    <p class="section-lead reveal">250 Millionen Kinder haben keine Schule — nicht aus Wissensmangel, sondern weil Gebäude, Lehrer und Geld fehlen. Software kann das lösen.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="glyph">⚖️</div>
+        <h3>Radikale Chancengleichheit</h3>
+        <p>Lagos, La Paz oder Ludwigshafen — derselbe geduldige Tutor für alle.</p>
+      </div>
+      <div class="card reveal">
+        <div class="glyph">🤝</div>
+        <h3>Beziehung statt Abfragen</h3>
+        <p>Amara hört zu, erkennt Frust und Freude, passt sich an — statt Lehrplan abzuspulen.</p>
+      </div>
+      <div class="card reveal">
+        <div class="glyph">🏛️</div>
+        <h3>Paideia</h3>
+        <p>Griechisch für Bildung als Entfaltung des Geistes, nicht als Anpassung. Unser Massstab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Amara (Dark Tile) ═══ -->
+<section class="tile" id="amara">
+  <div class="wrap">
+    <div class="eyebrow reveal">Dein Avatar</div>
+    <h2 class="reveal">Amara. Ein Weggefährte,<br>kein Chatbot.</h2>
+    <p class="section-lead reveal">Amara bedeutet „Anmut" — mit Stimme, Geduld und Gedächtnis.</p>
+    <div class="amara-grid">
+      <div class="holo-wrapper reveal" id="holoAmbient" role="img" aria-label="Amara — pulsierende Hologramm-Sphäre">
+        <canvas id="holoAmbientCanvas"></canvas>
+      </div>
+      <div class="amara-feats">
+        <div class="feat reveal"><div class="dot"></div><div>
+          <h4>Sie fühlt mit</h4>
+          <p>„Versteh ich nicht" ist ein Signal, kein Fehler — sie wechselt die Erklärung.</p>
+        </div></div>
+        <div class="feat reveal"><div class="dot"></div><div>
+          <h4>Sie spricht deine Sprache</h4>
+          <p>Kulturell verstanden, nicht nur übersetzt.</p>
+        </div></div>
+        <div class="feat reveal"><div class="dot"></div><div>
+          <h4>Sie lernt mit dir</h4>
+          <p>Dein Tempo, deine Interessen, deine Ziele.</p>
+        </div></div>
+        <div class="feat reveal"><div class="dot"></div><div>
+          <h4>Sie ersetzt niemanden</h4>
+          <p>Sie entlastet Lehrer, damit Zeit bleibt für Nähe und Gemeinschaft.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Netzwerk ═══ -->
+<section id="netzwerk">
+  <div class="wrap">
+    <div class="eyebrow reveal">Das Bildungsnetzwerk</div>
+    <h2 class="reveal">Der Globale Süden sendet.</h2>
+    <p class="section-lead reveal">Der Süden ist Quelle, nicht Empfänger: Wissen aus Nairobi, Bogotá oder Jakarta fliesst in die ganze Welt — auf Augenhöhe.</p>
+    <canvas class="net-canvas reveal" id="netCanvas" aria-label="Animiertes Netzwerk aus verbundenen Lernenden weltweit"></canvas>
+    <div class="net-legend reveal">Jeder Punkt ein Mensch. Jede Linie geteiltes Wissen — in beide Richtungen.</div>
+  </div>
+</section>
+
+<!-- ═══ Community: öffentliche Bewertungen & Kommentare (n8n Data Table) ═══ -->
+<section id="community">
+  <div class="wrap">
+    <div class="eyebrow reveal">Öffentliche Stimmen</div>
+    <h2 class="reveal">Was Lernende sagen.</h2>
+    <p class="section-lead reveal">Ehrlich, öffentlich, für immer sichtbar — auch wenn sich diese Seite mal ändert. Bewerte Amara, teil eine Idee oder melde, was noch fehlt.</p>
+
+    <div class="community-head reveal">
+      <div class="community-score">
+        <span class="num" id="commAvg">–</span>
+        <div>
+          <div class="community-stars" id="commAvgStars">☆☆☆☆☆</div>
+          <div class="community-count" id="commCount">Noch keine Bewertungen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-composer reveal" id="reviewComposer">
+      <div class="review-locked" id="reviewLocked">
+        <p>Melde dich an, um zu bewerten oder zu kommentieren — dein Name erscheint bei deinem Beitrag.</p>
+        <button class="pill ghost" type="button" onclick="openAuth()">Anmelden</button>
+      </div>
+      <form id="reviewForm" style="display:none;flex-direction:column;gap:14px">
+        <div class="star-picker" id="reviewStars" aria-label="Bewertung in Sternen">
+          <button type="button" data-v="1">★</button><button type="button" data-v="2">★</button>
+          <button type="button" data-v="3">★</button><button type="button" data-v="4">★</button>
+          <button type="button" data-v="5">★</button>
+        </div>
+        <div class="cat-picker" id="reviewCat">
+          <button type="button" class="cat-chip on" data-v="lob">💛 Lob</button>
+          <button type="button" class="cat-chip" data-v="idee">💡 Idee</button>
+          <button type="button" class="cat-chip" data-v="bug">🐛 Bug melden</button>
+        </div>
+        <textarea id="reviewText" maxlength="600" placeholder="Was hat dir geholfen? Was fehlt noch?"></textarea>
+        <div class="review-composer-foot">
+          <span class="review-note" id="reviewNote"></span>
+          <button class="pill" type="submit" id="reviewSubmit">Veröffentlichen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="review-list" id="reviewList">
+      <div class="review-loading">Lädt …</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Quote ═══ -->
+<section class="quote">
+  <figure>
+    <blockquote class="reveal">„Bildung ist kein Streaming von Inhalten. Sie ist das <em>Erwachen eines Geistes</em> — und das verdient jeder Mensch."</blockquote>
+    <figcaption class="reveal">Das Prinzip hinter PAIDEIA</figcaption>
+  </figure>
+</section>
+
+<!-- ═══ Pricing ═══ -->
+<section id="preise">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="text-align:center">Faire Preise</div>
+    <h2 class="reveal" style="text-align:center;max-width:none">Kostenlos für alle.<br>Besser für Unterstützer.</h2>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free</h3>
+        <div class="price">0 <span>— für immer</span></div>
+        <div class="tagline">Das volle Grundrecht, keine Demo.</div>
+        <ul>
+          <li>Amara mit Stimme — sprechen &amp; zuhören, direkt im Browser</li>
+          <li>Starkes offenes KI-Modell (Nemotron-Klasse, 1M Kontext)</li>
+          <li>Alle Fächer, über 50 Sprachen, dein Tempo (Browser erkennt deine Sprache automatisch)</li>
+          <li>Optionales Konto mit echtem Login &amp; Passwort-Reset, um deinen Fortschritt zu sichern</li>
+          <li>Amara arbeitet agentisch: recherchiert (Wikipedia) und rechnet mit echten Werkzeugen</li>
+          <li>Lernpläne &amp; Arbeitsblätter als Word-Datei zum Mitnehmen</li>
+          <li>Läuft auf einfachen Geräten und schwachem Netz</li>
+          <li>20 Gespräche pro Tag</li>
+        </ul>
+        <button class="pill ghost" onclick="openVoice()">Kostenlos starten</button>
+      </div>
+      <div class="plan hi reveal">
+        <div class="badge">FINANZIERT 10 FREE-ZUGÄNGE</div>
+        <h3>Plus</h3>
+        <div class="price">9 <span>€ / Monat — oder was du geben kannst</span></div>
+        <div class="tagline">Du kaufst keine Features. Du schenkst Bildung weiter.</div>
+        <ul>
+          <li>Alles aus Free — unbegrenzt</li>
+          <li>Stärkste KI-Modelle mit Priorität</li>
+          <li>Natürliche, warme Stimme (statt Browser-Stimme)</li>
+          <li>Lernmaterial-Export &amp; Offline-Pakete</li>
+          <li>Familienzugang für 4 Personen</li>
+          <li>Dein Beitrag finanziert Free-Zugänge im Globalen Süden</li>
+        </ul>
+        <button class="pill" onclick="openVoice()">Plus werden</button>
+      </div>
+    </div>
+    <p class="solidar reveal">Offene Modelle kosten fast nichts — <strong>ein Plus-Abo trägt zehn Free-Lernende.</strong></p>
+  </div>
+</section>
+
+<footer>
+  <div>PAIDEIA — Bildung ist ein Menschenrecht. Ein Konzept von Jayden Mikus.</div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <span>Schwester-Projekt: LG KI (Liechtensteinisches Gymnasium)</span>
+    <span style="opacity:.5">·</span>
+    <a href="#" onclick="openLegal();return false">Impressum &amp; Datenschutz</a>
+  </div>
+</footer>
+
+<!-- ═══ Rechtliches (Impressum + Datenschutz, in derselben Datei) ═══ -->
+<div class="auth-overlay" id="legalOverlay" role="dialog" aria-label="Impressum und Datenschutz">
+  <div class="auth-box" style="max-width:560px;max-height:82vh;overflow-y:auto;text-align:left">
+    <button class="vo-close" style="position:absolute;top:14px;right:14px;background:var(--parchment);color:var(--ink);border:none" onclick="closeLegal()" aria-label="Schliessen">✕</button>
+    <h3 style="text-align:left">Impressum &amp; Datenschutz</h3>
+    <div style="display:flex;flex-direction:column;gap:18px;font-size:14px;line-height:1.6;color:var(--ink-80);letter-spacing:0">
+      <div>
+        <h4 style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--ink)">Betreiber</h4>
+        <p>PAIDEIA ist ein privates Konzept-Projekt, kein Unternehmen. Verantwortlich: Jayden Mikus, Schüler am Liechtensteinischen Gymnasium Vaduz. Schwester-Projekt: LG KI. Erreichbar über das Kommentarfeld weiter oben auf dieser Seite.</p>
+      </div>
+      <div>
+        <h4 style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--ink)">Was gespeichert wird</h4>
+        <p>Bei der Registrierung: E-Mail-Adresse und ein Passwort-Hash (nie das Passwort selbst). Optional: dein Name. Wenn du bewertest oder kommentierst: dein Name, deine Bewertung und dein Text — <strong>öffentlich sichtbar</strong> für alle Besucher:innen dieser Seite, dauerhaft gespeichert in einer eigenständigen Datenbank (n8n Data Table), unabhängig davon, wo diese Webseite gerade gehostet wird.</p>
+      </div>
+      <div>
+        <h4 style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--ink)">Die KI-Gespräche mit Amara</h4>
+        <p>Deine Nachrichten an Amara gehen an ein KI-Backend zur Verarbeitung. Der Sprachmodus läuft im Browser (Web Speech API) — rohe Audiodaten verlassen dein Gerät nie, nur der erkannte Text.</p>
+      </div>
+      <div>
+        <h4 style="font-size:15px;font-weight:600;margin-bottom:6px;color:var(--ink)">Deine Rechte</h4>
+        <p>Auskunft, Löschung oder das Entfernen einer öffentlichen Bewertung kannst du jederzeit anfragen — einfach über das Kommentarfeld oder eine Nachricht an Jayden.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Voice-Overlay (Sable2-Sprachmodus) ═══ -->
+<div class="voice-overlay" id="voiceOverlay" role="dialog" aria-label="Sprachmodus">
+  <select class="vo-lang" id="voLang" aria-label="Sprache wählen"></select>
+  <button class="vo-close" onclick="closeVoice()" aria-label="Sprachmodus beenden">✕</button>
+  <div class="holo-wrapper" id="holoVoice">
+    <canvas id="holoVoiceCanvas"></canvas>
+  </div>
+  <div class="vo-status" id="voStatus">Bereit</div>
+  <div class="vo-transcript" id="voTranscript"></div>
+  <a class="vo-doc" id="voDoc" download="amara.doc">📄 <span id="voDocTitle"></span></a>
+  <div class="vo-fallback" id="voFallback">
+    <input id="voInput" type="text" placeholder="Schreib Amara etwas …" autocomplete="off">
+    <button class="pill" style="padding:12px 20px" onclick="sendFallback()">Senden</button>
+  </div>
+  <div class="vo-hint" id="voHint">Einfach sprechen — Amara antwortet mit Stimme</div>
+  <button type="button" class="vo-doc show" id="voTypeToggle" style="margin-top:-6px" onclick="toggleFallback()">⌨️ Stattdessen tippen</button>
+</div>
+
+<!-- ═══ Auth-Overlay: echtes Konto (Signup/Login/Reset über n8n + Data Table) ═══ -->
+<div class="auth-overlay" id="authOverlay" role="dialog" aria-label="Konto">
+  <div class="auth-box">
+    <button class="vo-close" style="position:absolute;top:14px;right:14px;background:var(--parchment);color:var(--ink);border:none" onclick="closeAuth()" aria-label="Schliessen">✕</button>
+    <h3>Dein PAIDEIA-Konto</h3>
+    <div class="auth-tabs" id="authTabs">
+      <button class="auth-tab active" type="button" data-tab="login">Anmelden</button>
+      <button class="auth-tab" type="button" data-tab="signup">Registrieren</button>
+      <button class="auth-tab" type="button" data-tab="reset">Passwort vergessen</button>
+    </div>
+    <form class="auth-form" id="authForm">
+      <input id="authName" type="text" placeholder="Dein Name" autocomplete="name" style="display:none">
+      <input id="authEmail" type="email" placeholder="E-Mail" required autocomplete="email">
+      <input id="authPassword" type="password" placeholder="Passwort" autocomplete="current-password">
+      <input id="authCode" type="text" placeholder="Code aus der E-Mail" style="display:none">
+      <input id="authNewPassword" type="password" placeholder="Neues Passwort" autocomplete="new-password" style="display:none">
+      <div class="auth-msg" id="authMsg"></div>
+      <button class="pill" type="submit" id="authSubmit">Anmelden</button>
+    </form>
+    <div class="auth-loggedin" id="authLoggedIn" style="display:none">
+      <p>Angemeldet als <strong id="authWhoName"></strong></p>
+      <button class="pill ghost" type="button" onclick="logoutAccount()">Abmelden</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ═════════════════════════════════════════════════════════════════
+   KONFIG — n8n-Webhook nachrüstbar (LGKI-Muster). Leer = Demo-Modus.
+   Erwartet: POST {message, lang, tier} → {reply}
+   Free-Modell dahinter: nvidia/nemotron-3-ultra-550b-a55b:free
+   (OpenRouter; NICHT tencent/hy3 — läuft aus)
+   ═════════════════════════════════════════════════════════════════ */
+const CONFIG = { webhookUrl: 'https://n8n.halovisionai.cloud/webhook/paideia-amara', tier: 'free', authUrl: 'https://n8n.halovisionai.cloud/webhook/paideia-auth', reviewsUrl: 'https://n8n.halovisionai.cloud/webhook/paideia-reviews' };
+
+/* ═══ Sprachen: ~55 Sprachen, Browser-Spracherkennung via navigator.language(s) ═══ */
+const LANGS = [
+  ['de-DE','Deutsch'], ['en-US','English'], ['es-ES','Español'], ['fr-FR','Français'],
+  ['pt-BR','Português'], ['it-IT','Italiano'], ['nl-NL','Nederlands'], ['pl-PL','Polski'],
+  ['ro-RO','Română'], ['el-GR','Ελληνικά'], ['cs-CZ','Čeština'], ['sv-SE','Svenska'],
+  ['da-DK','Dansk'], ['fi-FI','Suomi'], ['nb-NO','Norsk'], ['hu-HU','Magyar'],
+  ['sk-SK','Slovenčina'], ['bg-BG','Български'], ['hr-HR','Hrvatski'], ['sr-RS','Српски'],
+  ['ru-RU','Русский'], ['uk-UA','Українська'], ['tr-TR','Türkçe'], ['ar-EG','العربية'],
+  ['he-IL','עברית'], ['fa-IR','فارسی'], ['ur-PK','اردو'], ['hi-IN','हिन्दी'],
+  ['bn-BD','বাংলা'], ['pa-IN','ਪੰਜਾਬੀ'], ['gu-IN','ગુજરાતી'], ['mr-IN','मराठी'],
+  ['ta-IN','தமிழ்'], ['te-IN','తెలుగు'], ['kn-IN','ಕನ್ನಡ'], ['ml-IN','മലയാളം'],
+  ['ne-NP','नेपाली'], ['si-LK','සිංහල'], ['th-TH','ไทย'], ['vi-VN','Tiếng Việt'],
+  ['id-ID','Bahasa Indonesia'], ['ms-MY','Bahasa Melayu'], ['fil-PH','Filipino'],
+  ['my-MM','မြန်မာ'], ['km-KH','ខ្មែរ'], ['lo-LA','ລາວ'], ['zh-CN','中文'], ['zh-TW','中文(繁體)'],
+  ['ja-JP','日本語'], ['ko-KR','한국어'], ['sw-KE','Kiswahili'], ['am-ET','አማርኛ'],
+  ['ha-NG','Hausa'], ['yo-NG','Yorùbá'], ['ig-NG','Igbo'], ['zu-ZA','isiZulu'],
+  ['xh-ZA','isiXhosa'], ['af-ZA','Afrikaans'],
+];
+function detectLang() {
+  const stored = localStorage.getItem('paideia_lang_pref');
+  if (stored && LANGS.some(([c]) => c === stored)) return stored;
+  const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en-US'];
+  for (const p of prefs) { const hit = LANGS.find(([c]) => c.toLowerCase() === p.toLowerCase()); if (hit) return hit[0]; }
+  for (const p of prefs) {
+    const primary = p.split('-')[0].toLowerCase();
+    const hit = LANGS.find(([c]) => c.split('-')[0].toLowerCase() === primary);
+    if (hit) return hit[0];
+  }
+  return 'en-US';
+}
+(() => {
+  const sel = document.getElementById('voLang');
+  sel.innerHTML = LANGS.map(([c,l]) => `<option value="${c}">${l}</option>`).join('');
+  sel.value = detectLang();
+  sel.addEventListener('change', () => localStorage.setItem('paideia_lang_pref', sel.value));
+})();
+
+/* ═══ Installierbar als App: beforeinstallprompt + iOS-Hinweis-Fallback ═══ */
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById('installBtn');
+const iosHint = document.getElementById('iosHint');
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+if (!isStandalone()) installBtn.classList.add('show');
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; installBtn.classList.add('show'); });
+window.addEventListener('appinstalled', () => { installBtn.classList.remove('show'); deferredInstallPrompt = null; });
+async function handleInstallClick() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    return;
+  }
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const lang = document.getElementById('voLang').value || 'en-US';
+  const de = lang.startsWith('de');
+  iosHint.textContent = isIOS
+    ? (de ? 'Tippe unten auf „Teilen" (□↑) und dann auf „Zum Home-Bildschirm".' : 'Tap the Share icon (□↑) below, then "Add to Home Screen".')
+    : (de ? 'Dein Browser bietet die Installation über das Menü an — suche nach „App installieren" oder „Zum Startbildschirm hinzufügen".' : 'Your browser offers installation from its menu — look for "Install app" or "Add to Home screen".');
+  iosHint.classList.add('show');
+  clearTimeout(iosHint._t);
+  iosHint._t = setTimeout(() => iosHint.classList.remove('show'), 6000);
+}
+
+/* ═══ Konto: echtes Signup/Login/Passwort-Reset über n8n + Data Table ═══ */
+const authOverlay = document.getElementById('authOverlay');
+const authForm = document.getElementById('authForm');
+const authTabs = document.getElementById('authTabs');
+const authName = document.getElementById('authName');
+const authEmail = document.getElementById('authEmail');
+const authPassword = document.getElementById('authPassword');
+const authCode = document.getElementById('authCode');
+const authNewPassword = document.getElementById('authNewPassword');
+const authMsg = document.getElementById('authMsg');
+const authSubmit = document.getElementById('authSubmit');
+const authLoggedIn = document.getElementById('authLoggedIn');
+const authWhoName = document.getElementById('authWhoName');
+const accountBtn = document.getElementById('accountBtn');
+let authTab = 'login';
+let authResetEmail = '';
+
+function setAuthTab(tab) {
+  authTab = tab;
+  authMsg.textContent = ''; authMsg.classList.remove('err');
+  authTabs.querySelectorAll('.auth-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === (tab.startsWith('reset') ? 'reset' : tab)));
+  authName.style.display = tab === 'signup' ? '' : 'none';
+  authPassword.style.display = (tab === 'login' || tab === 'signup') ? '' : 'none';
+  authCode.style.display = tab === 'reset_confirm' ? '' : 'none';
+  authNewPassword.style.display = tab === 'reset_confirm' ? '' : 'none';
+  authEmail.style.display = tab === 'reset_confirm' ? 'none' : '';
+  authEmail.required = tab !== 'reset_confirm';
+  authSubmit.textContent = { login:'Anmelden', signup:'Konto erstellen', reset_request:'Code senden', reset_confirm:'Neues Passwort setzen' }[tab];
+}
+authTabs.addEventListener('click', (e) => {
+  const b = e.target.closest('.auth-tab'); if (!b) return;
+  setAuthTab(b.dataset.tab === 'reset' ? 'reset_request' : b.dataset.tab);
+});
+
+function openAuth() {
+  authOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const name = localStorage.getItem('paideia_name');
+  if (name) {
+    authForm.style.display = 'none'; authTabs.style.display = 'none';
+    authLoggedIn.style.display = ''; authWhoName.textContent = name;
+  } else {
+    authForm.style.display = ''; authTabs.style.display = '';
+    authLoggedIn.style.display = 'none'; setAuthTab('login');
+  }
+}
+function closeAuth() { authOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && authOverlay.classList.contains('open')) closeAuth(); });
+
+authForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  authSubmit.disabled = true;
+  authMsg.classList.remove('err');
+  const email = authEmail.value.trim();
+  let payload;
+  if (authTab === 'login') payload = { action:'login', email, password: authPassword.value };
+  else if (authTab === 'signup') payload = { action:'signup', email, password: authPassword.value, name: authName.value.trim(), lang: document.getElementById('voLang').value };
+  else if (authTab === 'reset_request') payload = { action:'request_reset', email, lang: document.getElementById('voLang').value };
+  else payload = { action:'confirm_reset', email: authResetEmail, code: authCode.value.trim(), newPassword: authNewPassword.value };
+  try {
+    const res = await fetch(CONFIG.authUrl, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (!data.ok) {
+      authMsg.textContent = (data.reply || 'Etwas ist schiefgelaufen.').split(' / ')[0];
+      authMsg.classList.add('err');
+      authSubmit.disabled = false;
+      return;
+    }
+    if (authTab === 'reset_request') {
+      authResetEmail = email;
+      setAuthTab('reset_confirm');
+      authMsg.textContent = (data.reply || '').split(' / ')[0];
+    } else {
+      saveSession(data.token, data.email, data.name, data.lang);
+      closeAuth();
+    }
+  } catch {
+    authMsg.textContent = 'Verbindung fehlgeschlagen. Bitte versuch es erneut.';
+    authMsg.classList.add('err');
+  }
+  authSubmit.disabled = false;
+});
+
+function saveSession(token, email, name, lang) {
+  localStorage.setItem('paideia_token', token || '');
+  localStorage.setItem('paideia_name', name || '');
+  localStorage.setItem('paideia_email', email || '');
+  updateAccountButton();
+  syncComposerAuthState();
+}
+function logoutAccount() {
+  localStorage.removeItem('paideia_token');
+  localStorage.removeItem('paideia_name');
+  localStorage.removeItem('paideia_email');
+  updateAccountButton();
+  syncComposerAuthState();
+  closeAuth();
+}
+/* Echte Definition steht bei der Community-Wall weiter unten (function-
+   Deklarationen werden gehoisted — die spätere Definition gewinnt, die
+   Aufrufe hier oben funktionieren unabhängig von der Reihenfolge im Script). */
+function updateAccountButton() {
+  const name = localStorage.getItem('paideia_name');
+  accountBtn.textContent = name ? name.split(' ')[0] : 'Anmelden';
+}
+(async () => {
+  updateAccountButton();
+  const token = localStorage.getItem('paideia_token');
+  if (!token) return;
+  try {
+    const res = await fetch(CONFIG.authUrl, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'verify', token }) });
+    const data = await res.json();
+    if (data.ok) saveSession(token, data.email, data.name, data.lang);
+    else { localStorage.removeItem('paideia_token'); localStorage.removeItem('paideia_name'); localStorage.removeItem('paideia_email'); updateAccountButton(); }
+  } catch { /* offline: Sitzung lokal bestehen lassen, nächster Verify-Versuch entscheidet */ }
+})();
+
+/* ═══ Rechtliches (Impressum/Datenschutz) — dieselbe Datei, gleiches Overlay-Muster wie Auth ═══ */
+const legalOverlay = document.getElementById('legalOverlay');
+function openLegal() { legalOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeLegal() { legalOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && legalOverlay.classList.contains('open')) closeLegal(); });
+
+/* ═══ Community-Wall: öffentliche Bewertungen & Kommentare (n8n Data Table) ═══
+   Lesen ist immer öffentlich (auch ohne Konto); Schreiben braucht den
+   gleichen Bearer-Token wie der Rest der App (kein separates Login-System). */
+const reviewLocked = document.getElementById('reviewLocked');
+const reviewForm = document.getElementById('reviewForm');
+const reviewStars = document.getElementById('reviewStars');
+const reviewCat = document.getElementById('reviewCat');
+const reviewText = document.getElementById('reviewText');
+const reviewSubmit = document.getElementById('reviewSubmit');
+const reviewNote = document.getElementById('reviewNote');
+const reviewList = document.getElementById('reviewList');
+let reviewStarValue = 0, reviewCatValue = 'lob';
+let reviewsCache = [];
+const LIKED_KEY = 'paideia_liked_reviews';
+function likedSet() { try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || '[]')); } catch { return new Set(); } }
+function saveLiked(set) { localStorage.setItem(LIKED_KEY, JSON.stringify([...set])); }
+
+function syncComposerAuthState() {
+  const loggedIn = !!localStorage.getItem('paideia_token');
+  reviewLocked.style.display = loggedIn ? 'none' : '';
+  reviewForm.style.display = loggedIn ? 'flex' : 'none';
+}
+syncComposerAuthState();
+
+reviewStars.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  reviewStarValue = Number(b.dataset.v);
+  [...reviewStars.children].forEach(c => c.classList.toggle('on', Number(c.dataset.v) <= reviewStarValue));
+});
+reviewCat.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  reviewCatValue = b.dataset.v;
+  [...reviewCat.children].forEach(c => c.classList.toggle('on', c === b));
+});
+
+function timeAgo(iso) {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (s < 60) return 'gerade eben';
+  if (s < 3600) return `vor ${Math.floor(s/60)} min`;
+  if (s < 86400) return `vor ${Math.floor(s/3600)} Std.`;
+  const d = Math.floor(s / 86400);
+  return d === 1 ? 'gestern' : `vor ${d} Tagen`;
+}
+function starString(n) { return '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n)); }
+function initials(name) { return (name || '?').trim().split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase(); }
+const CAT_LABEL = { lob: '💛 Lob', idee: '💡 Idee', bug: '🐛 Bug' };
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function renderReviews() {
+  if (reviewsCache.length === 0) {
+    reviewList.innerHTML = '<div class="review-empty">Sei die/der Erste, die/der Amara bewertet — dein Kommentar hilft anderen Lernenden.</div>';
+    document.getElementById('commAvg').textContent = '–';
+    document.getElementById('commAvgStars').textContent = starString(0);
+    document.getElementById('commCount').textContent = 'Noch keine Bewertungen';
+    return;
+  }
+  const avg = reviewsCache.reduce((s, r) => s + r.stars, 0) / reviewsCache.length;
+  document.getElementById('commAvg').textContent = avg.toFixed(1);
+  document.getElementById('commAvgStars').textContent = starString(avg);
+  document.getElementById('commCount').textContent = `${reviewsCache.length} Bewertung${reviewsCache.length === 1 ? '' : 'en'}`;
+  const liked = likedSet();
+  reviewList.innerHTML = reviewsCache.map(r => `
+    <div class="review-card">
+      <div class="review-card-head">
+        <div class="review-avatar">${esc(initials(r.name))}</div>
+        <div>
+          <div class="review-name">${esc(r.name || 'Anonym')}</div>
+          <div class="review-stars">${starString(r.stars)}</div>
+        </div>
+        <span class="review-cat">${CAT_LABEL[r.category] || CAT_LABEL.lob}</span>
+        <span class="review-time">${timeAgo(r.created_at)}</span>
+      </div>
+      <div class="review-text">${esc(r.text)}</div>
+      <button class="review-like ${liked.has(r.id) ? 'liked' : ''}" onclick="likeReview('${esc(r.id)}')">👍 <span>${r.likes || 0}</span></button>
+    </div>
+  `).join('');
+}
+
+async function loadReviews() {
+  try {
+    const res = await fetch(CONFIG.reviewsUrl, { method: 'GET' });
+    const data = await res.json();
+    reviewsCache = Array.isArray(data.reviews) ? data.reviews : [];
+    renderReviews();
+  } catch {
+    reviewList.innerHTML = '<div class="review-error">Bewertungen konnten gerade nicht geladen werden — versuch es später nochmal.</div>';
+  }
+}
+loadReviews();
+
+reviewForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = reviewText.value.trim();
+  if (!reviewStarValue) { reviewNote.textContent = 'Wähl zuerst eine Bewertung in Sternen.'; return; }
+  if (!text) { reviewNote.textContent = 'Schreib noch ein paar Worte dazu.'; return; }
+  reviewSubmit.disabled = true;
+  reviewNote.textContent = '';
+  const token = localStorage.getItem('paideia_token');
+  try {
+    const res = await fetch(CONFIG.reviewsUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'create', token, stars: reviewStarValue, category: reviewCatValue, text }),
+    });
+    const data = await res.json();
+    if (!data.ok) { reviewNote.textContent = (data.reply || 'Ging leider nicht — probier es nochmal.').split(' / ')[0]; reviewSubmit.disabled = false; return; }
+    reviewText.value = ''; reviewStarValue = 0;
+    [...reviewStars.children].forEach(c => c.classList.remove('on'));
+    reviewNote.textContent = 'Danke — dein Beitrag ist live! 🙏';
+    setTimeout(() => { reviewNote.textContent = ''; }, 3000);
+    await loadReviews();
+  } catch {
+    reviewNote.textContent = 'Verbindung fehlgeschlagen — probier es nochmal.';
+  }
+  reviewSubmit.disabled = false;
+});
+
+async function likeReview(id) {
+  const liked = likedSet();
+  if (liked.has(id)) return; // ein Like pro Gerät, kein Konto nötig zum Liken
+  liked.add(id); saveLiked(liked);
+  const r = reviewsCache.find(x => String(x.id) === String(id));
+  if (r) { r.likes = (r.likes || 0) + 1; renderReviews(); }
+  try {
+    await fetch(CONFIG.reviewsUrl, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'like', id }),
+    });
+  } catch { /* optimistisch bleibt der Like lokal sichtbar, auch wenn der Server gerade nicht antwortet */ }
+}
+
+/* ═══ Hero-Partikel-Wortmarke (Halo5-Muster): Canvas2D hält die Form von
+   "PAIDEIA", Partikel weichen dem Cursor aus und "heilen" zurück ═══ */
+(() => {
+  const canvas = document.getElementById('heroWord');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lowEnd = (navigator.hardwareConcurrency || 8) <= 4;
+  const isSmall = innerWidth < 768;
+  const word = 'PAIDEIA';
+  const INK = '29, 29, 31';       /* --ink */
+  const ACCENT = '0, 113, 227';   /* --accent */
+  const ALPHAS = [0.32, 0.55, 0.85];
+  let n = 0, px, py, vx, vy, tx, ty, sz, bucketStart;
+  const NBUCKETS = ALPHAS.length * 2;
+  const styles = [];
+  for (const a of ALPHAS) styles.push(`rgba(${INK}, ${a})`);
+  for (const a of ALPHAS) styles.push(`rgba(${ACCENT}, ${Math.min(1, a + 0.1)})`);
+  let raf = 0, running = false, inView = true, destroyed = false, settled = 0, W = 0, H = 0, dpr = 1;
+  const mouse = { x: -9999, y: -9999, active: false };
+  const REPEL_R = isSmall ? 60 : 100, REPEL_F = 5.2, SPRING = 0.045, DAMP = 0.88;
+
+  function buildTargets() {
+    const rect = canvas.getBoundingClientRect();
+    W = Math.max(1, Math.floor(rect.width)); H = Math.max(1, Math.floor(rect.height));
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const octx = off.getContext('2d', { willReadFrequently: true });
+    let fontSize = Math.min((W * 0.94) / (word.length * 0.56), H * 0.82);
+    let letterSpacing = fontSize * 0.16;
+    const maxWordWidth = W * 0.96;
+    octx.textBaseline = 'middle';
+    octx.font = `700 ${fontSize}px "SF Pro Display", system-ui, -apple-system, sans-serif`;
+    let chars = [...word], widths = chars.map(c => octx.measureText(c).width);
+    let totalWidth = widths.reduce((a, b) => a + b, 0) + letterSpacing * (chars.length - 1);
+    if (totalWidth > maxWordWidth) {
+      const scale = maxWordWidth / totalWidth;
+      fontSize *= scale; letterSpacing *= scale;
+      octx.font = `700 ${fontSize}px "SF Pro Display", system-ui, -apple-system, sans-serif`;
+      widths = chars.map(c => octx.measureText(c).width);
+      totalWidth = widths.reduce((a, b) => a + b, 0) + letterSpacing * (chars.length - 1);
+    }
+    octx.fillStyle = '#000';
+    octx.textAlign = 'left';
+    let cx = W / 2 - totalWidth / 2;
+    const cy = H / 2 + fontSize * 0.04;
+    for (let i = 0; i < chars.length; i++) { octx.fillText(chars[i], cx, cy); cx += widths[i] + letterSpacing; }
+    const img = octx.getImageData(0, 0, W, H).data;
+    const maxCount = reduced ? 1600 : (lowEnd || isSmall ? 1800 : 4200);
+    let gap = 3;
+    for (; gap < 14; gap++) {
+      let c = 0;
+      for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap) if (img[(y*W+x)*4+3] > 128) c++;
+      if (c <= maxCount) break;
+    }
+    const perBucket = Array.from({ length: NBUCKETS }, () => []);
+    for (let y = 0; y < H; y += gap) {
+      for (let x = 0; x < W; x += gap) {
+        if (img[(y*W+x)*4+3] > 128) {
+          const jx = x + (Math.random()-0.5)*gap*0.6, jy = y + (Math.random()-0.5)*gap*0.6;
+          const accentB = Math.random() < 0.08 ? 1 : 0;
+          const alphaB = Math.random() < 0.25 ? 0 : Math.random() < 0.5 ? 1 : 2;
+          perBucket[accentB*ALPHAS.length + alphaB].push(jx, jy);
+        }
+      }
+    }
+    n = perBucket.reduce((s,b) => s + b.length/2, 0);
+    px = new Float32Array(n); py = new Float32Array(n);
+    vx = new Float32Array(n); vy = new Float32Array(n);
+    tx = new Float32Array(n); ty = new Float32Array(n);
+    sz = new Float32Array(n); bucketStart = new Int32Array(NBUCKETS+1);
+    let i = 0;
+    for (let b = 0; b < NBUCKETS; b++) {
+      bucketStart[b] = i;
+      const arr = perBucket[b];
+      for (let k = 0; k < arr.length; k += 2) {
+        tx[i] = arr[k]; ty[i] = arr[k+1];
+        if (reduced) { px[i] = tx[i]; py[i] = ty[i]; }
+        else { px[i] = W/2 + (Math.random()-0.5)*W*1.5; py[i] = H/2 + (Math.random()-0.5)*H*1.7; }
+        sz[i] = Math.random() < 0.16 ? 2 : 1.4;
+        i++;
+      }
+    }
+    bucketStart[NBUCKETS] = n;
+    settled = 0;
+  }
+
+  function draw(useTargets) {
+    ctx.clearRect(0, 0, W, H);
+    const X = useTargets ? tx : px, Y = useTargets ? ty : py;
+    for (let b = 0; b < NBUCKETS; b++) {
+      const start = bucketStart[b], end = bucketStart[b+1];
+      if (start === end) continue;
+      ctx.fillStyle = styles[b];
+      for (let i = start; i < end; i++) { const s = sz[i]; ctx.fillRect(X[i]-s/2, Y[i]-s/2, s, s); }
+    }
+  }
+
+  function tick() {
+    if (destroyed) return;
+    const { x: mx, y: my, active } = mouse;
+    const r = REPEL_R, r2 = r*r;
+    let energy = 0;
+    for (let i = 0; i < n; i++) {
+      if (active) {
+        const dx = px[i]-mx, dy = py[i]-my, d2 = dx*dx+dy*dy;
+        if (d2 < r2 && d2 > 0.01) { const d = Math.sqrt(d2), f = ((r-d)/r)*REPEL_F; vx[i] += (dx/d)*f; vy[i] += (dy/d)*f; }
+      }
+      vx[i] = (vx[i] + (tx[i]-px[i])*SPRING) * DAMP;
+      vy[i] = (vy[i] + (ty[i]-py[i])*SPRING) * DAMP;
+      px[i] += vx[i]; py[i] += vy[i];
+      energy += vx[i]*vx[i] + vy[i]*vy[i];
+    }
+    draw(false);
+    if (!active && energy / Math.max(1,n) < 0.00002) {
+      if (++settled > 30) { running = false; draw(true); return; }
+    } else settled = 0;
+    raf = requestAnimationFrame(tick);
+  }
+  function start() { if (running || destroyed || reduced) return; running = true; settled = 0; raf = requestAnimationFrame(tick); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+    mouse.active = mouse.x > -REPEL_R && mouse.y > -REPEL_R && mouse.x < rect.width+REPEL_R && mouse.y < rect.height+REPEL_R;
+    if (mouse.active && !running && inView && !document.hidden) start();
+  }, { passive: true });
+  addEventListener('pointerleave', () => { mouse.active = false; mouse.x = mouse.y = -9999; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (inView) start(); });
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !document.hidden) start(); else stop(); }, { threshold: 0.02 }).observe(canvas);
+
+  let resizeTimer;
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { buildTargets(); if (reduced) draw(true); else if (!running && inView) start(); }, 180);
+  });
+
+  const fontReady = document.fonts?.load?.('700 100px "SF Pro Display"') ?? Promise.resolve();
+  Promise.race([fontReady, new Promise(res => setTimeout(res, 700))]).then(() => {
+    buildTargets();
+    if (reduced) draw(true); else start();
+  });
+})();
+
+/* ─── Hero: rotierende Sprachen ─── */
+const HERO_ROT = [
+  ['Bildung ist ein Menschenrecht.', 'Deutsch'],
+  ['Education is a human right.', 'English'],
+  ['La educación es un derecho humano.', 'Español'],
+  ['Elimu ni haki ya binadamu.', 'Kiswahili'],
+  ['शिक्षा एक मानव अधिकार है।', 'हिन्दी'],
+  ['A educação é um direito humano.', 'Português'],
+  ['التعليم حق من حقوق الإنسان.', 'العربية'],
+  ["L'éducation est un droit humain.", 'Français'],
+];
+(() => {
+  const h = document.getElementById('rotHead'), l = document.getElementById('rotLang');
+  let i = 0;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => {
+    h.classList.add('out'); l.classList.add('out');
+    setTimeout(() => {
+      i = (i + 1) % HERO_ROT.length;
+      h.textContent = HERO_ROT[i][0]; l.textContent = HERO_ROT[i][1];
+      h.classList.remove('out'); l.classList.remove('out');
+    }, 460);
+  }, 4200);
+})();
+
+/* ─── Reveal on scroll ─── */
+(() => {
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+/* ═══ Amara-Orb: WebGL-Shader-Bubble (Sable2 Design 1, Siri-artig) ═══
+   GLSL 1:1 aus Sable2/hologram.js portiert — dieselbe Uniform-Logik,
+   nur hier auf mehrere Canvas-Instanzen (Ambient + Voice-Overlay) verteilt. */
+const ORB_VERT = `
+precision highp float;
+attribute vec2 position;
+attribute vec2 uv;
+varying vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position, 0.0, 1.0); }
+`;
+const ORB_FRAG = `
+precision highp float;
+uniform float iTime;
+uniform vec3 iResolution;
+uniform float hover;
+uniform float rot;
+uniform float hoverIntensity;
+varying vec2 vUv;
+vec3 hash33(vec3 p3) {
+  p3 = fract(p3 * vec3(0.1031, 0.11369, 0.13787));
+  p3 += dot(p3, p3.yxz + 19.19);
+  return -1.0 + 2.0 * fract(vec3(p3.x + p3.y, p3.x + p3.z, p3.y + p3.z) * p3.zyx);
+}
+float snoise3(vec3 p) {
+  const float K1 = 0.333333333; const float K2 = 0.166666667;
+  vec3 i = floor(p + (p.x + p.y + p.z) * K1);
+  vec3 d0 = p - (i - (i.x + i.y + i.z) * K2);
+  vec3 e = step(vec3(0.0), d0 - d0.yzx);
+  vec3 i1 = e * (1.0 - e.zxy);
+  vec3 i2 = 1.0 - e.zxy * (1.0 - e);
+  vec3 d1 = d0 - (i1 - K2);
+  vec3 d2 = d0 - (i2 - K1);
+  vec3 d3 = d0 - 0.5;
+  vec4 h = max(0.6 - vec4(dot(d0,d0), dot(d1,d1), dot(d2,d2), dot(d3,d3)), 0.0);
+  vec4 n = h*h*h*h * vec4(dot(d0,hash33(i)), dot(d1,hash33(i+i1)), dot(d2,hash33(i+i2)), dot(d3,hash33(i+1.0)));
+  return dot(vec4(31.316), n);
+}
+vec4 extractAlpha(vec3 colorIn) {
+  float a = max(max(colorIn.r, colorIn.g), colorIn.b);
+  return vec4(colorIn.rgb / (a + 1e-5), a);
+}
+const vec3 baseColor1 = vec3(0.611765, 0.262745, 0.996078);
+const vec3 baseColor2 = vec3(0.298039, 0.760784, 0.913725);
+const vec3 baseColor3 = vec3(0.062745, 0.078431, 0.600000);
+const float innerRadius = 0.6;
+const float noiseScale = 0.65;
+float light1(float intensity, float attenuation, float dist) { return intensity / (1.0 + dist * attenuation); }
+float light2(float intensity, float attenuation, float dist) { return intensity / (1.0 + dist * dist * attenuation); }
+vec4 draw(vec2 uv) {
+  vec3 color1 = baseColor1, color2 = baseColor2, color3 = baseColor3;
+  float ang = atan(uv.y, uv.x);
+  float len = length(uv);
+  float invLen = len > 0.0 ? 1.0 / len : 0.0;
+  float n0 = snoise3(vec3(uv * noiseScale, iTime * 0.5)) * 0.5 + 0.5;
+  float r0 = mix(mix(innerRadius, 1.0, 0.4), mix(innerRadius, 1.0, 0.6), n0);
+  float d0 = distance(uv, (r0 * invLen) * uv);
+  float v0 = light1(1.0, 10.0, d0);
+  v0 *= smoothstep(r0 * 1.05, r0, len);
+  float cl = cos(ang + iTime * 2.0) * 0.5 + 0.5;
+  float a = iTime * -1.0;
+  vec2 pos = vec2(cos(a), sin(a)) * r0;
+  float d = distance(uv, pos);
+  float v1 = light2(1.5, 5.0, d);
+  v1 *= light1(1.0, 50.0, d0);
+  float v2 = smoothstep(1.0, mix(innerRadius, 1.0, n0 * 0.5), len);
+  float v3 = smoothstep(innerRadius, mix(innerRadius, 1.0, 0.5), len);
+  vec3 col = mix(color1, color2, cl);
+  col = mix(color3, col, v0);
+  col = (col + v1) * v2 * v3;
+  col = clamp(col, 0.0, 1.0);
+  return extractAlpha(col);
+}
+vec4 mainImage(vec2 fragCoord) {
+  vec2 center = iResolution.xy * 0.5;
+  float size = min(iResolution.x, iResolution.y);
+  vec2 uv = (fragCoord - center) / size * 2.0;
+  float angle = rot; float s = sin(angle); float c = cos(angle);
+  uv = vec2(c*uv.x - s*uv.y, s*uv.x + c*uv.y);
+  uv.x += hover * hoverIntensity * 0.1 * sin(uv.y * 10.0 + iTime);
+  uv.y += hover * hoverIntensity * 0.1 * sin(uv.x * 10.0 + iTime);
+  return draw(uv);
+}
+void main() {
+  vec2 fragCoord = vUv * iResolution.xy;
+  vec4 col = mainImage(fragCoord);
+  gl_FragColor = vec4(col.rgb * col.a, col.a);
+}
+`;
+function compileOrbProgram(gl) {
+  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, ORB_VERT));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, ORB_FRAG));
+  gl.linkProgram(prog);
+  return prog;
+}
+function createOrb(canvas, getLevel, getPhase) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const size = Math.max(1, canvas.clientWidth || canvas.parentElement.clientWidth || 300);
+  canvas.width = size * dpr; canvas.height = size * dpr;
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true });
+  if (!gl) return () => {};
+  gl.clearColor(0, 0, 0, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  const prog = compileOrbProgram(gl);
+  gl.useProgram(prog);
+  const posBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const posLoc = gl.getAttribLocation(prog, 'position');
+  gl.enableVertexAttribArray(posLoc); gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+  const uvBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0, 2,0, 0,2]), gl.STATIC_DRAW);
+  const uvLoc = gl.getAttribLocation(prog, 'uv');
+  gl.enableVertexAttribArray(uvLoc); gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, 0, 0);
+  const u = {
+    iTime: gl.getUniformLocation(prog, 'iTime'),
+    iResolution: gl.getUniformLocation(prog, 'iResolution'),
+    hover: gl.getUniformLocation(prog, 'hover'),
+    rot: gl.getUniformLocation(prog, 'rot'),
+    hoverIntensity: gl.getUniformLocation(prog, 'hoverIntensity'),
+  };
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.uniform3f(u.iResolution, canvas.width, canvas.height, canvas.width / canvas.height);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rot = 0, raf = 0, destroyed = false;
+  function tick(ms) {
+    if (destroyed) return;
+    const t = ms / 1000;
+    const l = Math.min(getLevel(), 1);
+    if (l > 0.05) rot += 0.016 * (0.3 + l * 2.4);
+    gl.uniform1f(u.iTime, t);
+    gl.uniform1f(u.hover, Math.min(l * 2.0, 1.0));
+    gl.uniform1f(u.hoverIntensity, Math.min(l * 0.64, 0.8));
+    gl.uniform1f(u.rot, rot);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    raf = requestAnimationFrame(tick);
+  }
+  raf = requestAnimationFrame(tick);
+  if (reduced) { cancelAnimationFrame(raf); gl.uniform1f(u.iTime, 0); gl.uniform1f(u.rot, 0); gl.uniform1f(u.hover, 0.3); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  return () => { destroyed = true; cancelAnimationFrame(raf); };
+}
+/* Ambient-Bubble in der Amara-Sektion: ruhiges Atmen */
+createOrb(document.getElementById('holoAmbientCanvas'),
+  () => 0.12 + 0.1 * (0.5 + 0.5 * Math.sin(performance.now() / 900)),
+  () => 'idle');
+
+/* ═══ Netzwerk-Canvas: Punkte + Wissensfluss in beide Richtungen ═══ */
+(() => {
+  const cv = document.getElementById('netCanvas'), ctx = cv.getContext('2d');
+  let nodes = [], links = [], W = 0, H = 0;
+  function build() {
+    const r = cv.getBoundingClientRect();
+    W = cv.width = r.width * devicePixelRatio; H = cv.height = 340 * devicePixelRatio;
+    nodes = Array.from({length: 42}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      vx: (Math.random()-.5)*.14*devicePixelRatio, vy: (Math.random()-.5)*.14*devicePixelRatio,
+      r: (1.4 + Math.random()*1.8) * devicePixelRatio,
+    }));
+    links = [];
+    for (let i = 0; i < nodes.length; i++)
+      for (let k = 0; k < 2; k++)
+        links.push([i, Math.floor(Math.random()*nodes.length), Math.random()]);
+  }
+  build();
+  addEventListener('resize', build);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+  (function draw(t) {
+    requestAnimationFrame(draw);
+    if (!visible) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const n of nodes) {
+      n.x = (n.x + n.vx + W) % W; n.y = (n.y + n.vy + H) % H;
+    }
+    ctx.lineWidth = devicePixelRatio * 0.7;
+    for (const [a, b, ph] of links) {
+      const A = nodes[a], B = nodes[b];
+      const d = Math.hypot(A.x-B.x, A.y-B.y);
+      if (d > W * 0.22) continue;
+      ctx.strokeStyle = 'rgba(41,151,255,0.14)';
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+      if (!reduced) { /* Wissens-Paket wandert die Linie entlang */
+        const p = ((t/1000 * 0.12) + ph) % 1;
+        ctx.fillStyle = 'rgba(41,151,255,0.75)';
+        ctx.beginPath();
+        ctx.arc(A.x + (B.x-A.x)*p, A.y + (B.y-A.y)*p, devicePixelRatio*1.3, 0, 7);
+        ctx.fill();
+      }
+    }
+    for (const n of nodes) {
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill();
+    }
+  })(0);
+})();
+
+/* ═══ Sprachmodus: STT (Web Speech) + TTS + Barge-in — 0 Tokenkosten ═══ */
+const overlay = document.getElementById('voiceOverlay');
+const voStatus = document.getElementById('voStatus');
+const voTranscript = document.getElementById('voTranscript');
+const voHint = document.getElementById('voHint');
+const voLang = document.getElementById('voLang');
+const voFallback = document.getElementById('voFallback');
+let phase = 'idle', rec = null, active = false, micLevel = 0, stopHolo = null;
+let audioCtx = null, micStream = null, micRaf = 0;
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+const STATUS = {
+  'de-DE': { listening: 'Ich höre zu …', thinking: 'Amara denkt nach …', speaking: 'Amara spricht …', hint: 'Einfach sprechen — Amara antwortet mit Stimme' },
+  'en-US': { listening: 'Listening …', thinking: 'Amara is thinking …', speaking: 'Amara is speaking …', hint: 'Just speak — Amara answers with her voice' },
+  'es-ES': { listening: 'Te escucho …', thinking: 'Amara está pensando …', speaking: 'Amara habla …', hint: 'Solo habla — Amara responde con voz' },
+  'fr-FR': { listening: "J'écoute …", thinking: 'Amara réfléchit …', speaking: 'Amara parle …', hint: 'Parlez — Amara répond de vive voix' },
+  'pt-BR': { listening: 'Estou ouvindo …', thinking: 'Amara está pensando …', speaking: 'Amara fala …', hint: 'É só falar — Amara responde com voz' },
+  'sw-KE': { listening: 'Nasikiliza …', thinking: 'Amara anafikiria …', speaking: 'Amara anaongea …', hint: 'Ongea tu — Amara anajibu kwa sauti' },
+  'hi-IN': { listening: 'सुन रही हूँ …', thinking: 'अमारा सोच रही है …', speaking: 'अमारा बोल रही है …', hint: 'बस बोलिए — अमारा आवाज़ में जवाब देगी' },
+  'ar-EG': { listening: 'أنا أستمع …', thinking: 'أمارة تفكر …', speaking: 'أمارة تتحدث …', hint: 'تكلم فقط — أمارة تجيب بصوتها' },
+  'tr-TR': { listening: 'Dinliyorum …', thinking: 'Amara düşünüyor …', speaking: 'Amara konuşuyor …', hint: 'Sadece konuş — Amara sesiyle yanıtlar' },
+  'id-ID': { listening: 'Saya mendengarkan …', thinking: 'Amara sedang berpikir …', speaking: 'Amara berbicara …', hint: 'Bicara saja — Amara menjawab dengan suara' },
+};
+const S = (lang) => STATUS[lang] || STATUS['en-US'];
+
+function setPhase(p) {
+  phase = p;
+  const s = S(voLang.value);
+  voStatus.textContent = p === 'idle' ? '' : s[p === 'listening' ? 'listening' : p === 'thinking' ? 'thinking' : 'speaking'];
+}
+
+function openVoice() {
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  active = true;
+  voHint.textContent = S(voLang.value).hint;
+  stopHolo = createOrb(document.getElementById('holoVoiceCanvas'),
+    () => phase === 'thinking' ? 0.12 + 0.1*(0.5+0.5*Math.sin(performance.now()/333)) : Math.min(micLevel*4.5, 1),
+    () => phase);
+  startMic();
+  if (SR) { setPhase('listening'); startRecognition(); }
+  else { /* Fallback: Text-Eingabe für Browser ohne STT (Firefox …) */
+    voFallback.classList.add('show');
+    voStatus.textContent = 'Dein Browser kann kein Mikrofon-Verstehen — schreib mir stattdessen.';
+  }
+}
+function closeVoice() {
+  active = false;
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  speechSynthesis?.cancel();
+  ttsAudioEl?.pause?.(); ttsAudioEl = null;
+  rec?.abort?.(); rec = null;
+  clearTimeout(listenWatchdog);
+  voFallback.classList.remove('show');
+  stopHolo?.(); stopHolo = null;
+  cancelAnimationFrame(micRaf);
+  micStream?.getTracks().forEach(t => t.stop()); micStream = null;
+  audioCtx?.close().catch(() => {}); audioCtx = null;
+  voTranscript.textContent = '';
+  hideDoc();
+  setPhase('idle');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) closeVoice(); });
+voLang.addEventListener('change', () => {
+  voHint.textContent = S(voLang.value).hint;
+  if (active && SR) { rec?.abort?.(); setPhase('listening'); startRecognition(); }
+});
+
+/* Mic-Pegel (Web Audio Analyser) → Kern pulsiert mit der Stimme */
+function startMic() {
+  navigator.mediaDevices?.getUserMedia({ audio: true }).then(s => {
+    if (!active) { s.getTracks().forEach(t => t.stop()); return; }
+    micStream = s;
+    audioCtx = new AudioContext();
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    audioCtx.createMediaStreamSource(s).connect(analyser);
+    const buf = new Uint8Array(analyser.frequencyBinCount);
+    (function tick() {
+      analyser.getByteTimeDomainData(buf);
+      let sum = 0;
+      for (const v of buf) { const d = (v - 128) / 128; sum += d * d; }
+      micLevel = Math.sqrt(sum / buf.length);
+      micRaf = requestAnimationFrame(tick);
+    })();
+  }).catch(() => {
+    voStatus.textContent = 'Mikrofon nicht verfügbar — erlaub den Zugriff, oder schreib mir unten.';
+    voFallback.classList.add('show');
+  });
+}
+
+/* STT mit Barge-in: Zuhören stoppt die Wiedergabe.
+   Vorher wurden alle Fehler still verschluckt (onerror war ein No-Op) — bei
+   verweigerter Mikro-Berechtigung oder blockiertem Spracherkennungs-Dienst
+   (z.B. eingebettete Browser/WebViews ohne Google-Speech-Zugriff) drehte
+   sich das Neustart-Loop in onend endlos weiter, ohne dass die UI je aus
+   "Höre zu …" herauskam. Jetzt: fatale Fehler brechen sofort ab und zeigen
+   die Text-Eingabe, transiente Fehler (no-speech/aborted) starten neu, und
+   ein Wachhund erzwingt die Eingabe, falls trotzdem nie ein Ergebnis kommt. */
+let recRetries = 0;
+let listenWatchdog = 0;
+const FATAL_SR_ERRORS = new Set(['not-allowed', 'service-not-allowed', 'audio-capture', 'network']);
+
+function armWatchdog() {
+  clearTimeout(listenWatchdog);
+  listenWatchdog = setTimeout(() => {
+    if (!active || phase !== 'listening') return;
+    rec?.abort?.();
+    const de = voLang.value.startsWith('de');
+    voStatus.textContent = de ? 'Ich habe dich nicht verstanden — schreib mir stattdessen.' : "I didn't catch that — type instead.";
+    voFallback.classList.add('show');
+    document.getElementById('voInput')?.focus();
+  }, 14000);
+}
+
+function startRecognition() {
+  if (!SR || !active) return;
+  speechSynthesis?.cancel();
+  armWatchdog();
+  rec = new SR();
+  rec.lang = voLang.value;
+  rec.continuous = false;
+  rec.interimResults = true;
+  rec.onresult = (e) => {
+    recRetries = 0;
+    clearTimeout(listenWatchdog);
+    let finalText = '', partial = '';
+    for (let i = 0; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) finalText += r[0].transcript; else partial += r[0].transcript;
+    }
+    if (partial) { voTranscript.textContent = partial; armWatchdog(); }
+    if (finalText.trim()) handleUtterance(finalText.trim());
+  };
+  rec.onerror = (e) => {
+    if (FATAL_SR_ERRORS.has(e.error)) {
+      clearTimeout(listenWatchdog);
+      const de = voLang.value.startsWith('de');
+      voStatus.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed'
+        ? (de ? 'Mikrofon-Zugriff blockiert — schreib mir stattdessen.' : 'Microphone access blocked — type instead.')
+        : (de ? 'Spracherkennung nicht verfügbar — schreib mir stattdessen.' : 'Speech recognition unavailable — type instead.');
+      voFallback.classList.add('show');
+      active && setPhase('idle');
+      recRetries = 0;
+      return;
+    }
+    recRetries++;
+    if (recRetries > 6) {
+      clearTimeout(listenWatchdog);
+      voFallback.classList.add('show');
+      voStatus.textContent = S(voLang.value).hint;
+      recRetries = 0;
+    }
+  };
+  rec.onend = () => { if (active && phase === 'listening') { try { rec.start(); } catch {} } };
+  try { rec.start(); } catch {}
+}
+
+function toggleFallback() {
+  voFallback.classList.toggle('show');
+  if (voFallback.classList.contains('show')) document.getElementById('voInput')?.focus();
+}
+
+function sendFallback() {
+  const inp = document.getElementById('voInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  clearTimeout(listenWatchdog);
+  rec?.abort?.();
+  handleUtterance(text);
+}
+document.getElementById('voInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendFallback(); });
+
+async function handleUtterance(text) {
+  clearTimeout(listenWatchdog);
+  voTranscript.textContent = '„' + text + '"';
+  rec?.abort?.();
+  setPhase('thinking');
+  let reply, respData = null;
+  if (CONFIG.webhookUrl) {
+    try {
+      const ac = new AbortController();
+      const to = setTimeout(() => ac.abort(), 30000); /* Agent-Tool-Ketten (Wikipedia+Rechner) brauchen bis zu ~15s */
+      const authToken = localStorage.getItem('paideia_token');
+      const res = await fetch(CONFIG.webhookUrl, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', ...(authToken ? { 'Authorization': 'Bearer ' + authToken } : {}) },
+        body: JSON.stringify({ message: text, lang: voLang.value, tier: CONFIG.tier }),
+        signal: ac.signal,
+      });
+      clearTimeout(to);
+      respData = await res.json();
+      reply = respData.reply;
+    } catch { reply = null; respData = null; }
+  }
+  if (!reply) reply = demoBrain(text, voLang.value);
+  /* Warnung nur zeigen, wenn wir uns dem Limit nähern (nie sonst) — ersetzt kurzzeitig den Hint-Text */
+  if (respData && respData.warn) {
+    const de = voLang.value.startsWith('de');
+    const parts = String(respData.warn).split(' / ');
+    voHint.textContent = de ? parts[0] : (parts[1] || parts[0]);
+  } else {
+    voHint.textContent = S(voLang.value).hint;
+  }
+  /* [DOKUMENT]-Block abtrennen: wird nicht vorgelesen, sondern als Word-Datei angeboten */
+  let doc = null;
+  reply = reply.replace(/\[DOKUMENT(?:[^\]]*titel="([^"]*)")?[^\]]*\]([\s\S]*?)(?:\[\/DOKUMENT\]|$)/i,
+    (m, title, content) => { doc = { title: (title || 'Amara — Lernmaterial').trim(), content: content.trim() }; return ' '; });
+  if (doc) offerDoc(doc); else hideDoc();
+  /* Markdown entschärfen — Modelle setzen trotz Prompt gern Sternchen */
+  reply = reply
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/\$\$?[^$]*\$\$?/g, ' ')
+    .replace(/[#*_>`|]/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .trim();
+  if (!active) return;
+  voTranscript.textContent = reply;
+  setPhase('speaking');
+  const onSpeechEnd = () => { if (active && SR) { setPhase('listening'); startRecognition(); } else if (active) setPhase('idle'); };
+  if (respData && respData.audioBase64) playPcmAudio(respData.audioBase64, respData.audioSampleRate || 24000, reply, voLang.value, onSpeechEnd);
+  else speak(reply, voLang.value, onSpeechEnd);
+}
+
+/* Natürliche Stimme (Plus-Tier, Gemini-TTS): Server liefert rohes PCM16-Mono,
+   hier in einen WAV-Container verpackt, damit der Browser es abspielen kann.
+   Fällt auf die kostenlose Browser-Stimme zurück, falls Wiedergabe scheitert. */
+let ttsAudioEl = null;
+function pcm16ToWavBlob(base64, sampleRate) {
+  const bin = atob(base64);
+  const pcm = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) pcm[i] = bin.charCodeAt(i);
+  const numChannels = 1, bitsPerSample = 16;
+  const byteRate = sampleRate * numChannels * bitsPerSample / 8;
+  const blockAlign = numChannels * bitsPerSample / 8;
+  const buffer = new ArrayBuffer(44 + pcm.length);
+  const view = new DataView(buffer);
+  const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+  writeStr(0, 'RIFF'); view.setUint32(4, 36 + pcm.length, true); writeStr(8, 'WAVE');
+  writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, numChannels, true); view.setUint32(24, sampleRate, true);
+  view.setUint32(28, byteRate, true); view.setUint16(32, blockAlign, true); view.setUint16(34, bitsPerSample, true);
+  writeStr(36, 'data'); view.setUint32(40, pcm.length, true);
+  new Uint8Array(buffer, 44).set(pcm);
+  return new Blob([buffer], { type: 'audio/wav' });
+}
+function playPcmAudio(base64, sampleRate, fallbackText, lang, onEnd) {
+  try {
+    const url = URL.createObjectURL(pcm16ToWavBlob(base64, sampleRate));
+    ttsAudioEl?.pause?.();
+    const audio = new Audio(url);
+    ttsAudioEl = audio;
+    const cleanup = () => { URL.revokeObjectURL(url); if (ttsAudioEl === audio) ttsAudioEl = null; };
+    audio.onended = () => { cleanup(); onEnd(); };
+    audio.onerror = () => { cleanup(); speak(fallbackText, lang, onEnd); };
+    audio.play().catch(() => { cleanup(); speak(fallbackText, lang, onEnd); });
+  } catch { speak(fallbackText, lang, onEnd); }
+}
+
+/* ═══ Dokumente: Amara erstellt Word-Dateien (agentisch, wie Sable2/office) ═══ */
+const voDoc = document.getElementById('voDoc');
+let docUrl = null;
+function hideDoc() { voDoc.classList.remove('show'); if (docUrl) { URL.revokeObjectURL(docUrl); docUrl = null; } }
+function mdToHtml(md) {
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>');
+  let html = '', inList = false;
+  const closeList = () => { if (inList) { html += '</ul>'; inList = false; } };
+  for (const raw of md.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (/^#{1,4} /.test(line)) { closeList(); const lvl = line.match(/^#+/)[0].length;
+      html += `<h${lvl}>${inline(line.replace(/^#+ /,''))}</h${lvl}>`; }
+    else if (/^[-*•] /.test(line)) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${inline(line.slice(2))}</li>`; }
+    else if (/^\|/.test(line)) { if (/^\|[\s:|-]+\|$/.test(line)) continue; closeList();
+      html += `<table border="1" cellpadding="6" style="border-collapse:collapse"><tr>${line.split('|').slice(1,-1).map(c=>`<td>${inline(c.trim())}</td>`).join('')}</tr></table>`; }
+    else if (line === '') closeList();
+    else { closeList(); html += `<p>${inline(line)}</p>`; }
+  }
+  closeList();
+  return html;
+}
+function offerDoc(doc) {
+  hideDoc();
+  /* .doc = HTML, das Word/LibreOffice/Google Docs direkt öffnen — kein Server, keine Library */
+  const page = `<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${doc.title}</title></head>`
+    + `<body style="font-family:Calibri,Arial,sans-serif;line-height:1.5;max-width:19cm">`
+    + `<h1>${doc.title.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</h1>${mdToHtml(doc.content)}`
+    + `<p style="color:#888;font-size:10pt">Erstellt von Amara — PAIDEIA · Bildung ist ein Menschenrecht</p></body></html>`;
+  docUrl = URL.createObjectURL(new Blob(['﻿' + page], { type: 'application/msword' }));
+  voDoc.href = docUrl;
+  voDoc.download = (doc.title.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'amara') + '.doc';
+  document.getElementById('voDocTitle').textContent = doc.title;
+  voDoc.classList.add('show');
+}
+
+/* TTS: SpeechSynthesis (browser-nativ, kostenlos) */
+function speak(text, lang, onEnd) {
+  const synth = window.speechSynthesis;
+  if (!synth) { onEnd(); return; }
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text.slice(0, 2400));
+  u.lang = lang;
+  const voice = synth.getVoices().find(v => v.lang.replace('_','-').startsWith(lang.split('-')[0]));
+  if (voice) u.voice = voice;
+  u.onend = onEnd; u.onerror = onEnd;
+  synth.speak(u);
+}
+
+/* ═══ Demo-Gehirn: empathischer Tutor ohne Backend ═══
+   Zeigt die Haltung (Emotion zuerst), bis der n8n-Webhook das echte
+   Modell anschliesst. Erkennt Frust, Grüsse und ein paar Fachthemen. */
+function demoBrain(text, lang) {
+  const t = text.toLowerCase();
+  const de = lang.startsWith('de'), es = lang.startsWith('es');
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  if (/versteh|kapier|schaff|zu schwer|keine ahnung|frustriert|dumm/.test(t) && de)
+    return pick([
+      'Hey — dass du das gerade nicht verstehst, ist völlig okay. Das heisst nur, dass die Erklärung nicht zu dir gepasst hat. Lass es uns anders versuchen: Erzähl mir, an welcher Stelle es hakt, und wir gehen ganz langsam durch.',
+      'Du bist nicht dumm. Niemand ist dumm, der gerade lernt. Sag mir, was genau schwierig ist, und ich erkläre es mit einem Beispiel aus deinem Alltag.',
+    ]);
+  if (/(don'?t understand|too hard|confus|stupid|frustrat)/.test(t) && !de && !es)
+    return "Hey — it's completely okay not to get this yet. It only means the explanation didn't fit you. Tell me where exactly it gets confusing, and we'll walk through it slowly, together.";
+  if (/(no entiendo|difícil|confund)/.test(t) && es)
+    return 'Está bien no entenderlo todavía. Solo significa que la explicación no era para ti. Dime dónde te pierdes y lo repasamos juntos, paso a paso.';
+
+  if (/hallo|hi |hey|guten|servus|grüezi/.test(t) && de)
+    return 'Hallo! Ich bin Amara, dein Lernbegleiter. Du kannst mich alles fragen — Mathe, Sprachen, Naturwissenschaften, oder einfach, wie es dir gerade geht. Womit fangen wir an?';
+  if (/^(hi|hello|hey)/.test(t))
+    return "Hello! I'm Amara, your learning companion. Ask me anything — math, languages, science, or just tell me how you feel today. Where shall we start?";
+  if (/hola|buenos/.test(t))
+    return '¡Hola! Soy Amara, tu compañera de aprendizaje. Pregúntame lo que quieras. ¿Por dónde empezamos?';
+
+  if (/bruch|brüche/.test(t))
+    return 'Brüche! Stell dir ein Fladenbrot vor, das du mit drei Freunden teilst. Jeder bekommt ein Viertel — das schreibt man als eins durch vier. Der Nenner unten sagt, in wie viele Teile geschnitten wird, der Zähler oben, wie viele du bekommst. Soll ich dir eine Übungsaufgabe stellen?';
+  if (/photosynthese|photosynthesis/.test(t))
+    return de
+      ? 'Photosynthese ist die Küche der Pflanze: Aus Sonnenlicht, Wasser und CO2 kocht das Blatt Zucker — und der Sauerstoff, den wir atmen, ist ihr Abfallprodukt. Ziemlich grosszügiger Abfall, oder? Willst du wissen, wo im Blatt das passiert?'
+      : 'Photosynthesis is the plant\'s kitchen: from sunlight, water and CO2, the leaf cooks sugar — and the oxygen we breathe is its waste product. Quite a generous kind of waste, right?';
+  if (/gravitat|schwerkraft|gravity/.test(t))
+    return de
+      ? 'Schwerkraft ist keine Kraft, die dich festhält — sie ist eher eine Rutschbahn im Raum selbst. Alles mit Masse macht eine Delle in den Raum, und wir rollen in diese Dellen hinein. Der Mond rollt seit Milliarden Jahren um die Delle der Erde. Faszinierend, oder?'
+      : 'Gravity is less a force that grabs you, more a slide built into space itself. Everything with mass makes a dent in space, and we roll into those dents. The Moon has been rolling around Earth\'s dent for billions of years.';
+
+  return de
+    ? pick([
+        'Gute Frage! In der fertigen App würde ich jetzt mit einem starken offenen KI-Modell nachdenken. Hier in der Demo kann ich dir sagen: Genau solche Fragen sind der Grund, warum es mich gibt. Frag mich mal nach Brüchen, Photosynthese oder Schwerkraft!',
+        'Darüber würde ich gern länger mit dir sprechen! Diese Demo zeigt, wie es sich anfühlt — die volle Amara kommt mit echtem KI-Modell. Probier mal: „Erklär mir Schwerkraft" oder sag mir, wie es dir beim Lernen geht.',
+      ])
+    : 'Great question! In the full app I would think about this with a powerful open AI model. This demo shows how it feels — try asking me about gravity or photosynthesis, or tell me how you feel about learning.';
+}
+
+/* Stimmen früh laden (Chrome lädt asynchron) */
+speechSynthesis?.getVoices();
+speechSynthesis?.addEventListener?.('voiceschanged', () => {});
+
+/* PWA: installierbar auf dem Homescreen (SW nur über http(s), nicht file://) */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

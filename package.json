@@ -1,0 +1,12 @@
+{
+  "name": "paideia-lab",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "serve": "python -m http.server 8200",
+    "smoke-test": "node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}
